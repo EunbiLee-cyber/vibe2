@@ -464,26 +464,34 @@ body{overflow-x:hidden;background:var(--cream);font-family:var(--font-kr);color:
 }
 .d3-prd-note .typ{color:var(--neon);}
 
-#d3s2 .scene-inner{flex-direction:row;gap:26px;align-items:flex-start;}
-.term-card{flex:1;background:#0d1117;border:1px solid rgba(57,255,20,.25);border-radius:8px;padding:20px;max-height:520px;overflow-y:auto;position:relative;}
-.term-hdr{display:flex;align-items:center;gap:7px;margin-bottom:16px;padding-bottom:10px;border-bottom:1px solid rgba(255,255,255,.08);}
-.td{width:9px;height:9px;border-radius:50%;}
-.td.r{background:#ff5f57}.td.y{background:#ffbd2e}.td.g{background:#27c93f}
-.term-ttl{font-size:11px;color:#666;font-family:var(--font-mono);margin-left:8px;}
-.cmd-line{font-family:var(--font-mono);font-size:14px;color:var(--neon);display:flex;align-items:center;gap:8px;margin:5px 0;padding:8px 10px;border-radius:4px;cursor:pointer;border-left:3px solid transparent;position:relative;}
-.cmd-line .prm{color:#444;}
-.cmd-line:hover{background:rgba(57,255,20,.05);}
-.cmd-line.dim{opacity:.3;}
-.cmd-line.cur{background:rgba(57,255,20,.1);border-left-color:var(--neon);opacity:1;}
-.cmd-line.danger-line{color:#ff4444;}
-.cmd-line.danger-line.cur{background:rgba(255,68,68,.1);border-left-color:#ff4444;}
-.cmd-info{flex:0 0 300px;background:#0d1117;border:1px solid rgba(255,255,255,.08);border-radius:8px;padding:24px;}
-.ci-num{font-family:var(--font-px);font-size:11px;color:rgba(255,255,255,.3);margin-bottom:12px;}
-.ci-cmd{font-family:var(--font-mono);font-size:20px;font-weight:700;color:var(--neon);margin-bottom:8px;word-break:break-all;}
-.ci-cmd.danger{color:#ff4444;}
-.ci-title{font-family:var(--font-px);font-size:15px;color:#fff;margin-bottom:10px;}
-.ci-desc{font-size:13px;color:rgba(255,255,255,.5);line-height:1.8;}
-.ci-code{margin-top:12px;padding:9px 11px;background:rgba(0,0,0,.4);border-radius:4px;font-family:var(--font-mono);font-size:11px;color:#ff4444;}
+#d3s2 .scene-inner{flex-direction:column;align-items:center;justify-content:center;gap:0;}
+.t-layout{display:flex;gap:32px;align-items:flex-start;width:min(920px,95vw);margin-top:20px;}
+.t-card{flex:0 0 500px;background:#0d1117;border:1px solid #30363d;border-radius:12px;overflow:hidden;transition:border-color .4s,box-shadow .4s;box-shadow:0 0 0 rgba(57,255,20,0);}
+.t-card.glow{box-shadow:0 0 30px rgba(57,255,20,.18);}
+.t-card.danger-glow{border-color:#ef4444;box-shadow:0 0 30px rgba(239,68,68,.35);}
+.t-titlebar{background:#161b22;padding:10px 16px;display:flex;align-items:center;gap:10px;border-bottom:1px solid #30363d;}
+.t-dot{width:12px;height:12px;border-radius:50%;}
+.td-r{background:#ff5f57;}.td-y{background:#ffbd2e;}.td-g{background:#28c840;}
+.t-title{font-family:var(--font-mono);font-size:12px;color:#666;}
+.t-body{padding:20px;min-height:120px;font-family:var(--font-mono);}
+.t-prev{color:rgba(57,255,20,.3);font-size:13px;margin-bottom:8px;white-space:pre;line-height:1.7;}
+.t-row{display:flex;align-items:center;}
+.t-ps{color:var(--neon);font-size:16px;margin-right:4px;}
+.t-cmd{color:var(--neon);font-size:16px;}
+.t-cursor{color:var(--neon);font-size:16px;animation:tblink 1s step-end infinite;}
+@keyframes tblink{50%{opacity:0;}}
+.t-info{flex:1;background:rgba(255,255,255,.03);border:1px solid rgba(255,255,255,.09);border-radius:12px;padding:22px;opacity:0;transform:translateY(14px);transition:opacity .35s,transform .35s;}
+.t-info.show{opacity:1;transform:translateY(0);}
+.t-info.danger{border-color:rgba(239,68,68,.4);background:rgba(239,68,68,.05);}
+.t-badge{font-family:var(--font-mono);font-size:12px;color:var(--neon);margin-bottom:14px;letter-spacing:.1em;}
+.t-ititle{font-size:19px;color:#fff;margin-bottom:10px;}
+.t-idesc{font-size:14px;color:#8b949e;line-height:1.65;}
+.t-info.danger .t-badge,.t-info.danger .t-ititle{color:#ef4444;}
+.t-nav{display:flex;gap:14px;margin-top:22px;}
+.t-navbtn{font-family:var(--font-px);font-size:13px;padding:8px 22px;border:1px solid var(--neon);background:transparent;color:var(--neon);border-radius:6px;cursor:pointer;transition:background .18s,color .18s;}
+.t-navbtn:hover{background:var(--neon);color:#000;}
+@keyframes red-flash{0%,100%{background:#0d1117;}40%{background:rgba(239,68,68,.12);}}
+.t-card.danger-flash{animation:red-flash .6s ease;}
 
 /* Day3 scene3 slider */
 #d3s3 .scene-inner{flex-direction:column;align-items:center;justify-content:center;gap:50px;}
@@ -877,16 +885,30 @@ body{overflow-x:hidden;background:var(--cream);font-family:var(--font-kr);color:
 <section class="scene" id="d3s2">
   <div class="day-cap"><span style="color:var(--neon)">DAY 3 — 최소한의 명령어</span></div>
   <div class="scene-inner">
-    <div class="term-card" id="term-card">
-      <div class="term-hdr"><div class="td r"></div><div class="td y"></div><div class="td g"></div><div class="term-ttl">claude — vibe-coder@jeju</div></div>
-      <div id="cmd-lines"></div>
+    <div class="t-layout">
+      <div class="t-card" id="t-card">
+        <div class="t-titlebar">
+          <span class="t-dot td-r"></span><span class="t-dot td-y"></span><span class="t-dot td-g"></span>
+          <span class="t-title">claude — terminal</span>
+        </div>
+        <div class="t-body">
+          <div class="t-prev" id="t-prev-lines"></div>
+          <div class="t-row">
+            <span class="t-ps">$ </span>
+            <span class="t-cmd" id="t-cmd"></span>
+            <span class="t-cursor">▋</span>
+          </div>
+        </div>
+      </div>
+      <div class="t-info" id="t-info">
+        <div class="t-badge" id="t-badge">01 / 09</div>
+        <div class="t-ititle" id="t-ititle"></div>
+        <div class="t-idesc"  id="t-idesc"></div>
+      </div>
     </div>
-    <div class="cmd-info" id="cmd-info">
-      <div class="ci-num" id="ci-num">01 / 09</div>
-      <div class="ci-cmd" id="ci-cmd">클릭해서 시작</div>
-      <div class="ci-title" id="ci-title">명령어를 클릭하세요</div>
-      <div class="ci-desc" id="ci-desc">터미널의 명령어를 클릭하면 설명이 여기 나타납니다.</div>
-      <div class="ci-code" id="ci-code" style="display:none"></div>
+    <div class="t-nav">
+      <button class="t-navbtn" id="t-prev-btn">← PREV</button>
+      <button class="t-navbtn" id="t-next-btn">NEXT →</button>
     </div>
   </div>
 </section>
@@ -1603,52 +1625,48 @@ function showAlert(msg,onOk){
   }});
 })();
 
-/* ════════ DAY 3 SCENE 2 : cheat keys (click + guide) ════════ */
+/* ════════ DAY 3 SCENE 2 : cheat keys (typewriter + prev/next) ════════ */
 (function initD3S2(){
-  const commands=[
-    {num:'01',cmd:'/compact',title:'맥락은 살리고 무게만 줄이기',desc:'대화가 누적됐지만 초기화하긴 싫을 때'},
-    {num:'02',cmd:'/clear',title:'완전 새 판 깔기',desc:'지금까지의 대화를 완전히 초기화할 때'},
-    {num:'03',cmd:'/init',title:'프로젝트 세팅 저장',desc:'프로젝트 골격이 잡혔을 때 반드시 실행'},
-    {num:'04',cmd:'/rewind',title:'아차 싶을 때 되감기',desc:'이전 상태로 복구하며 토큰 최적화'},
-    {num:'05',cmd:'@파일이름',title:'파일 소환',desc:'특정 파일을 첨부·참조시킬 때'},
-    {num:'06',cmd:'Shift + Enter',title:'줄바꿈',desc:'메시지 전송 없이 다음 줄로'},
-    {num:'07',cmd:'``` 백틱 3개',title:'코드 블록 열기',desc:'코드를 깔끔하게 구분해서 입력'},
-    {num:'08',cmd:'ESC × 2',title:'입력 초기화',desc:'작성 중인 입력을 빠르게 비울 때'},
-    {num:'09',cmd:'--dangerously-skip-permissions',title:'댄저러스 모드 ⚠',desc:'권한 확인 없이 진행. 진짜 조심.',danger:true,code:'claude --dangerously-skip-permissions'},
+  const CMDS=[
+    {cmd:'/compact',title:'맥락은 살리고, 무게만 줄이기',desc:'대화가 누적됐지만 초기화하긴 싫을 때 사용',danger:false},
+    {cmd:'/clear',title:'완전 새 판 깔기',desc:'지금까지의 대화를 완전히 초기화할 때 사용',danger:false},
+    {cmd:'/init',title:'프로젝트 세팅 저장',desc:'프로젝트 골격이 잡혔을 때 반드시 실행',danger:false},
+    {cmd:'/rewind',title:'아차 싶을 때 되감기',desc:'이전 상태로 복구하면서 토큰 소모를 최적화',danger:false},
+    {cmd:'@파일이름',title:'파일 소환',desc:'특정 파일을 Claude에게 첨부하거나 참조시킬 때',danger:false},
+    {cmd:'Shift + Enter',title:'줄바꿈',desc:'메시지를 보내지 않고 다음 줄로 이동',danger:false},
+    {cmd:'```',title:'코드 블록 열기',desc:'코드를 깔끔하게 구분해서 입력',danger:false},
+    {cmd:'ESC × 2',title:'입력 초기화',desc:'작성 중인 입력을 빠르게 비울 때 사용',danger:false},
+    {cmd:'claude --dangerously-skip-permissions',title:'댄저러스 모드',desc:'권한 확인 없이 빠르게 진행. 진짜 조심.',danger:true},
   ];
-  let built=false;
-  ScrollTrigger.create({trigger:'#d3s2',start:'top 70%',once:true,onEnter:build});
-  function build(){
-    if(built)return;built=true;
-    const lines=document.getElementById('cmd-lines');
-    commands.forEach((c,i)=>{
-      const l=document.createElement('div');
-      l.className=`cmd-line dim${c.danger?' danger-line':''}`;
-      l.innerHTML=`<span class="prm">$</span><span>${c.cmd}</span>`;
-      l.addEventListener('click',()=>{activate(i);if(i===1)removeGuide();});
-      lines.appendChild(l);
-    });
-    // 두번째 명령어(/clear) 위에 클릭 유도 — dim 영향 안 받도록 컨테이너에 부착
-    const second=lines.children[1];
-    const g=document.createElement('div');g.className='click-guide';g.id='d3-guide';
-    g.innerHTML='<div class="cg-rings"><span></span><span></span></div><div class="cg-txt">click</div>';
-    g.style.position='absolute';g.style.left='14px';g.style.pointerEvents='none';
-    g.style.top=(second.offsetTop+second.offsetHeight/2)+'px';g.style.transform='translateY(-50%)';
-    lines.style.position='relative';lines.appendChild(g);
-    activate(0);
+  let tCur=0,tTyping=false,started=false;
+  ScrollTrigger.create({trigger:'#d3s2',start:'top 70%',once:true,onEnter:init});
+  function init(){
+    if(started)return;started=true;
+    showCmd(0);
+    document.getElementById('t-next-btn')?.addEventListener('click',()=>{if(tTyping)return;tCur=(tCur+1)%CMDS.length;showCmd(tCur);});
+    document.getElementById('t-prev-btn')?.addEventListener('click',()=>{if(tTyping)return;tCur=(tCur-1+CMDS.length)%CMDS.length;showCmd(tCur);});
   }
-  function removeGuide(){const g=document.getElementById('d3-guide');if(g)g.remove();}
-  function activate(i){
-    const c=commands[i],lines=document.querySelectorAll('.cmd-line');
-    lines.forEach((l,j)=>{l.classList.remove('cur','dim');l.classList.add(j===i?'cur':'dim');});
-    document.getElementById('ci-num').textContent=`${c.num} / 09`;
-    document.getElementById('ci-cmd').className='ci-cmd'+(c.danger?' danger':'');
-    document.getElementById('ci-cmd').textContent=c.cmd;
-    document.getElementById('ci-title').textContent=c.title;
-    document.getElementById('ci-desc').textContent=c.desc;
-    const code=document.getElementById('ci-code');
-    if(c.code){code.textContent=c.code;code.style.display='block';}else code.style.display='none';
-    document.getElementById('term-card').style.borderColor=c.danger?'rgba(255,68,68,.4)':'rgba(57,255,20,.25)';
+  function showCmd(idx){
+    const c=CMDS[idx];
+    const card=document.getElementById('t-card'),info=document.getElementById('t-info'),cmdEl=document.getElementById('t-cmd'),prev=document.getElementById('t-prev-lines'),badge=document.getElementById('t-badge'),title=document.getElementById('t-ititle'),desc=document.getElementById('t-idesc');
+    tTyping=true;
+    if(info){info.classList.remove('show','danger');}
+    if(card){card.classList.remove('glow','danger-glow','danger-flash');}
+    if(prev){const recent=CMDS.slice(Math.max(0,idx-2),idx);prev.textContent=recent.map(x=>`$ ${x.cmd}`).join('\n');}
+    if(!cmdEl){tTyping=false;return;}
+    cmdEl.textContent='';
+    let ci=0;
+    const iv=setInterval(()=>{
+      if(ci<c.cmd.length){cmdEl.textContent+=c.cmd[ci++];}
+      else{
+        clearInterval(iv);tTyping=false;
+        if(badge)badge.textContent=`${String(idx+1).padStart(2,'0')} / 09`;
+        if(title)title.textContent=c.title;
+        if(desc)desc.textContent=c.desc;
+        if(info){info.classList.add('show');if(c.danger)info.classList.add('danger');}
+        if(card){card.classList.add(c.danger?'danger-glow':'glow');if(c.danger){card.classList.add('danger-flash');setTimeout(()=>card.classList.remove('danger-flash'),700);}}
+      }
+    },c.cmd.length>30?40:70);
   }
 })();
 
